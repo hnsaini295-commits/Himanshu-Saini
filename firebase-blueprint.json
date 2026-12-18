@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user's green-collar career and employer profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User full name." },
+        "email": { "type": "string", "description": "User email address." },
+        "headline": { "type": "string", "description": "Professional headline or target role." },
+        "preferredSector": {
+          "type": "string",
+          "enum": ["ALL", "SOLAR_WIND", "CLEAN_TECH_EV", "GREEN_BUILDING", "CONSERVATION", "CIRCULAR_ECONOMY", "SUSTAINABLE_AGRI"]
+        },
+        "location": { "type": "string", "description": "City or region." },
+        "experienceYears": { "type": "integer", "description": "Years of green or related experience." },
+        "bio": { "type": "string", "description": "Short career summary." },
+        "skills": { "type": "array", "description": "Up to 12 green skill tags." },
+        "rolePreference": {
+          "type": "string",
+          "enum": ["SEEKER", "EMPLOYER", "BOTH"]
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "preferredSector", "experienceYears", "skills", "rolePreference", "createdAt", "updatedAt"]
+    },
+    "GreenJob": {
+      "title": "GreenJob",
+      "description": "A green-collar job opening posted by an employer.",
+      "type": "object",
+      "properties": {
+        "posterId": { "type": "string", "description": "Firebase Auth UID of the employer who posted the job." },
+        "posterName": { "type": "string", "description": "Display name of the poster." },
+        "title": { "type": "string", "description": "Job title." },
+        "company": { "type": "string", "description": "Employer or organization name." },
+        "sector": {
+          "type": "string",
+          "enum": ["SOLAR_WIND", "CLEAN_TECH_EV", "GREEN_BUILDING", "CONSERVATION", "CIRCULAR_ECONOMY", "SUSTAINABLE_AGRI"]
+        },
+        "workMode": { "type": "string", "enum": ["ON_SITE", "HYBRID", "REMOTE"] },
+        "location": { "type": "string", "description": "City, state, or region." },
+        "salaryRange": { "type": "string", "description": "Compensation range." },
+        "experienceLevel": { "type": "string", "enum": ["ENTRY", "MID", "SENIOR"] },
+        "impactTag": { "type": "string", "description": "Primary sustainability impact badge." },
+        "description": { "type": "string", "description": "Detailed job responsibilities and requirements." },
+        "skills": { "type": "array", "description": "Up to 10 required skills." },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "applicantCount": { "type": "integer", "description": "Total applications received." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["posterId", "posterName", "title", "company", "sector", "workMode", "location", "salaryRange", "experienceLevel", "impactTag", "description", "skills", "status", "applicantCount", "createdAt", "updatedAt"]
+    },
+    "SavedJob": {
+      "title": "SavedJob",
+      "description": "A bookmarked green-collar job saved by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "jobId": { "type": "string", "description": "Referenced GreenJob document ID." },
+        "title": { "type": "string" },
+        "company": { "type": "string" },
+        "sector": {
+          "type": "string",
+          "enum": ["SOLAR_WIND", "CLEAN_TECH_EV", "GREEN_BUILDING", "CONSERVATION", "CIRCULAR_ECONOMY", "SUSTAINABLE_AGRI"]
+        },
+        "workMode": { "type": "string", "enum": ["ON_SITE", "HYBRID", "REMOTE"] },
+        "location": { "type": "string" },
+        "salaryRange": { "type": "string" },
+        "impactTag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on bookmark." }
+      },
+      "required": ["userId", "jobId", "title", "company", "sector", "workMode", "location", "salaryRange", "impactTag", "createdAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "An application submitted by a candidate for a GreenJob.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "company": { "type": "string" },
+        "sector": {
+          "type": "string",
+          "enum": ["SOLAR_WIND", "CLEAN_TECH_EV", "GREEN_BUILDING", "CONSERVATION", "CIRCULAR_ECONOMY", "SUSTAINABLE_AGRI"]
+        },
+        "posterId": { "type": "string" },
+        "applicantId": { "type": "string" },
+        "applicantName": { "type": "string" },
+        "applicantEmail": { "type": "string" },
+        "applicantPhone": { "type": "string" },
+        "experienceYears": { "type": "integer" },
+        "coverNote": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["SUBMITTED", "REVIEWING", "INTERVIEW", "ACCEPTED", "DECLINED", "WITHDRAWN"]
+        },
+        "employerNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "jobTitle", "company", "sector", "posterId", "applicantId", "applicantName", "applicantEmail", "experienceYears", "coverNote", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user career profile isolated by userId."
+    },
+    "/users/{userId}/saved_jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/SavedJob" },
+      "description": "User-scoped bookmarked green-collar jobs."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/GreenJob" },
+      "description": "Open green-collar job openings and employer-managed postings."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Applications shared strictly between the applicant and the job poster."
+    }
+  }
+}

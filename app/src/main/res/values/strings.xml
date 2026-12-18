@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Green Collar</string>
+    <string name="tagline">Build your career in the clean energy &amp; sustainability economy</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_hub">My Hub</string>
+    <string name="nav_profile">Profile</string>
+    <string name="post_job">Post Job</string>
+    <string name="search_hint">Search solar, EV, LEED, skills, city...</string>
+    <string name="load_starter_jobs">Load Starter Green Jobs</string>
+    <string name="apply_now">Apply Now</string>
+    <string name="already_applied">Applied</string>
+    <string name="save_job">Save job</string>
+    <string name="unsave_job">Remove from saved</string>
+    <string name="empty_jobs_title">No green-collar roles found</string>
+    <string name="empty_jobs_subtitle">Post a sustainability opening or load starter clean-energy roles to explore and test applications.</string>
+    <string name="empty_saved_title">No saved roles yet</string>
+    <string name="empty_saved_subtitle">Bookmark solar, EV, conservation, or green building jobs to compare them later.</string>
+    <string name="edit_profile">Edit Profile</string>
+</resources>

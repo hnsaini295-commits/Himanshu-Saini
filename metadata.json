@@ -1,0 +1,6 @@
+{
+  "name": "Green Collar",
+  "description": "A green-collar jobs and sustainability career platform connecting eco-conscious talent with renewable energy, conservation, and clean tech employers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
